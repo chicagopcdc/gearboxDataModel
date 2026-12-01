@@ -5,6 +5,7 @@ class EligibilityCriteriaResponse(BaseModel):
     id: int
     fieldId: int
     fieldValueId: int 
+    operator: str 
 
 class EligibilityCriteriaResponseResults(BaseModel):
     results: Sequence[EligibilityCriteriaResponse]    
