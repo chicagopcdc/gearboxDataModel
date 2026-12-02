@@ -27,7 +27,6 @@ class CRUDEligibilityCriteria(
             select(ElCriteriaHasCriterion)
             .options(
                 joinedload(ElCriteriaHasCriterion.criterion).options(
-                    raiseload(Criterion.values),
                     raiseload(Criterion.display_rules),
                     raiseload(Criterion.triggered_bys)
                 )
