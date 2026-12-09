@@ -23,7 +23,7 @@ class ShowIfCriterion(BaseModel):
 
 class ShowIfLogic(BaseModel):
     operator: OperatorEnum
-    criteria: Union[List[ShowIfCriterion], "ShowIfLogic"]
+    criteria: Union[List[Union[ShowIfCriterion, "ShowIfLogic"]], "ShowIfLogic"]
 
 
 class ShowIfCriterionUpdate(BaseModel):
@@ -37,7 +37,9 @@ class ShowIfCriterionUpdate(BaseModel):
 
 class ShowIfLogicUpdate(BaseModel):
     operator: OperatorEnum
-    criteria: Union[List[ShowIfCriterionUpdate], "ShowIfLogicUpdate"]
+    criteria: Union[
+        List[Union[ShowIfCriterionUpdate, "ShowIfLogicUpdate"]], "ShowIfLogicUpdate"
+    ]
 
 
 class MatchFormGroup(BaseModel):
