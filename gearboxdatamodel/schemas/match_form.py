@@ -49,7 +49,7 @@ class MatchFormOption(BaseModel):
     value: Union[float, int]
     label: str
     negative_picklist_option: Optional[bool] = None
-    exclusive_rule_id: float | int | None = None
+    exclusive_rule_id: Optional[Union[float, int]] = None
     description: Optional[str] = None
 
 
