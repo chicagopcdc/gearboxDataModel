@@ -190,8 +190,11 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
 
         stmt = insert(table).values(row)
 
+        # columns missing from the row are null in 'excluded', so updating them
+        # would erase the values already saved
         update_cols = [c.name for c in table.c
                    if c not in list(table.primary_key.columns)
+                   and c.name in row
                    and c.name not in no_update_cols]
         
         try:
